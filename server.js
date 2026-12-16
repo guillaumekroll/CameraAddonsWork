@@ -66,6 +66,37 @@ const DEFAULT_STATE = {
     sleepSize: 320, // largeur du lit (px)
     sleepLeft: 0, // décalage du lit depuis le bord gauche (px)
     sleepFace: 'circle', // circle (rond sur fond) | image (image seule, idéal pour un PNG détouré)
+    // Mode Noël (interrupteur maître + sous-éléments)
+    xmas: false,
+    xmasLights: true, // guirlandes lumineuses
+    xmasLightsCount: 5, // 1..10 (densité : rangées / festons)
+    xmasLightsSize: 1, // taille des ampoules 0.5..2.5
+    xmasLightsSpeed: 1, // vitesse de clignotement 0.2..4
+    xmasLightsPattern: 'mix', // mix | chase | random | twinkle | alternate | wave | fixed
+    xmasLightsPalette: 'classic', // classic | gold | mode
+    xmasLightsGlow: 0.7, // intensité du halo 0..1
+    xmasSnow: true, // flocons
+    xmasSnowCount: 150, // 10..600
+    xmasSnowSpeed: 1, // 0.3..3
+    xmasSnowSize: 1, // 0.5..3
+    xmasSnowWind: 0.3, // -2..2 (dérive)
+    xmasSnowPile: false, // accumulation légère en bas
+    xmasGifts: true, // cadeaux qui tombent
+    xmasGiftsRate: 4, // 1..30 (cadeaux pour 10 s)
+    xmasGiftsSpeed: 1, // 0.3..3
+    xmasGiftsSize: 90, // px 30..300
+    xmasGiftsSpin: true, // rotation
+    xmasSanta: true, // passages automatiques du Père Noël
+    xmasSantaMinSec: 40, // intervalle aléatoire
+    xmasSantaMaxSec: 120,
+    xmasSantaSize: 1, // 0.4..2.5
+    xmasSantaSpeed: 1, // 0.4..3
+    xmasSantaHeight: 25, // hauteur de passage en % de l'écran (5..85)
+    xmasSantaDir: 'random', // ltr | rtl | random
+    xmasSantaTrail: true, // trainée d'étincelles
+    xmasSantaHo: true, // bulle « Ho ho ho ! »
+    xmasSnowman: false, // passage du bonhomme de neige
+    xmasStar: true, // étoile filante
   },
   avatar: { version: 0 }, // photo de la tête du personnage (0 = visage par défaut)
   // Contour global de l'écran, aux couleurs du mode
@@ -116,7 +147,7 @@ const DEFAULT_STATE = {
 
 // Sections enregistrées dans un profil (+ le mode de travail), message affiché compris. Ne touche pas au timer.
 const PROFILE_KEYS = ['modes', 'style', 'visibility', 'fx', 'border', 'veil', 'tint', 'alarm', 'message'];
-const FX_TRIGGERS = ['cat', 'dog', 'matrix', 'fireworks', 'birthday', 'alarm', 'sleep', 'wake']; // alarm = tester le son de fin
+const FX_TRIGGERS = ['cat', 'dog', 'matrix', 'fireworks', 'birthday', 'alarm', 'sleep', 'wake', 'santa', 'xmas']; // alarm = tester le son de fin
 
 // ---------- État ----------
 
@@ -225,6 +256,27 @@ function clampNumbers() {
   fx.sleepSize = Math.min(1200, Math.max(160, Math.round(Number(fx.sleepSize) || 320)));
   if (!['circle', 'image'].includes(fx.sleepFace)) fx.sleepFace = 'circle';
   fx.sleepLeft = Math.min(200, Math.max(0, Math.round(Number(fx.sleepLeft) || 0)));
+  const num = (v, d, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(Number(v)) ? Number(v) : d));
+  fx.xmasLightsCount = Math.round(num(fx.xmasLightsCount, 5, 1, 10));
+  fx.xmasLightsSize = num(fx.xmasLightsSize, 1, 0.5, 2.5);
+  fx.xmasLightsSpeed = num(fx.xmasLightsSpeed, 1, 0.2, 4);
+  if (!['mix', 'chase', 'random', 'twinkle', 'alternate', 'wave', 'fixed'].includes(fx.xmasLightsPattern)) fx.xmasLightsPattern = 'mix';
+  if (!['classic', 'gold', 'mode'].includes(fx.xmasLightsPalette)) fx.xmasLightsPalette = 'classic';
+  fx.xmasLightsGlow = num(fx.xmasLightsGlow, 0.7, 0, 1);
+  fx.xmasSnowCount = Math.round(num(fx.xmasSnowCount, 150, 10, 600));
+  fx.xmasSnowSpeed = num(fx.xmasSnowSpeed, 1, 0.3, 3);
+  fx.xmasSnowSize = num(fx.xmasSnowSize, 1, 0.5, 3);
+  fx.xmasSnowWind = num(fx.xmasSnowWind, 0.3, -2, 2);
+  fx.xmasGiftsRate = Math.round(num(fx.xmasGiftsRate, 4, 1, 30));
+  fx.xmasGiftsSpeed = num(fx.xmasGiftsSpeed, 1, 0.3, 3);
+  fx.xmasGiftsSize = Math.round(num(fx.xmasGiftsSize, 90, 30, 300));
+  fx.xmasSantaMinSec = Math.round(num(fx.xmasSantaMinSec, 40, 5, 3600));
+  fx.xmasSantaMaxSec = Math.round(num(fx.xmasSantaMaxSec, 120, 5, 3600));
+  if (fx.xmasSantaMaxSec < fx.xmasSantaMinSec) fx.xmasSantaMaxSec = fx.xmasSantaMinSec;
+  fx.xmasSantaSize = num(fx.xmasSantaSize, 1, 0.4, 2.5);
+  fx.xmasSantaSpeed = num(fx.xmasSantaSpeed, 1, 0.4, 3);
+  fx.xmasSantaHeight = Math.round(num(fx.xmasSantaHeight, 25, 5, 85));
+  if (!['ltr', 'rtl', 'random'].includes(fx.xmasSantaDir)) fx.xmasSantaDir = 'random';
   if (state.avatar.version && !fs.existsSync(AVATAR_FILE)) state.avatar.version = 0;
   const m = state.message;
   m.maxLines = Math.min(8, Math.max(1, Math.round(Number(m.maxLines) || 2)));
@@ -464,7 +516,7 @@ function serveStatic(res, pathname) {
 //   /api/timer/start | pause | toggle | reset
 //   /api/timer/set?min=25     /api/timer/add?min=5  (ou ?sec=30)
 //   /api/message?text=Hello   (text vide = efface)
-//   /api/fx/cat | dog | matrix | fireworks  (effet ponctuel)
+//   /api/fx/cat | dog | matrix | fireworks | santa | xmas  (effet ponctuel)
 //   /api/fx/birthday?name=Alice
 //   /api/profile/Nom%20du%20profil  (applique un profil enregistré)
 //   /api/fx/sleep | wake  (dodo du personnage / réveil)

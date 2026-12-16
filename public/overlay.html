@@ -602,7 +602,7 @@ body.preview {
   const root = document.documentElement;
 
   const params = new URLSearchParams(location.search);
-  const ONLY = ['timer', 'mode', 'message', 'fx', 'border', 'veil', 'tint'].includes(params.get('only')) ? params.get('only') : null;
+  const ONLY = ['timer', 'mode', 'message', 'fx', 'border', 'veil', 'tint', 'xmas'].includes(params.get('only')) ? params.get('only') : null;
   if (params.get('preview') === '1') document.body.classList.add('preview');
 
   /* ---------------- fonts ---------------- */
@@ -952,6 +952,7 @@ body.preview {
 })();
 </script>
 <script src="/effects.js"></script>
+<script src="/christmas.js"></script>
 <script src="/alarm.js"></script>
 </body>
 </html>

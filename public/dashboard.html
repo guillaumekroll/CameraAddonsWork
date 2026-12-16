@@ -405,6 +405,124 @@
       </div>
       <p class="hint">La pluie Matrix passe derrière le panneau, les animaux devant. Source OBS dédiée aux effets : <code>/overlay?only=fx</code></p>
     </section>
+
+    <section>
+      <h2>🎄 Noël</h2>
+      <div class="fx-row">
+        <label class="switch"><input type="checkbox" data-path="fx.xmas"><i></i>🎄 Mode Noël</label>
+        <button class="btn sm" data-fx="santa">🎅 Passage Père Noël</button>
+        <button class="btn sm" data-fx="xmas">🎁 Rafale Noël (15 s)</button>
+      </div>
+      <p class="hint">L'interrupteur maître active les sous-éléments cochés ci-dessous. Raccourci : <code>N</code> pour la rafale.</p>
+
+      <h3 style="margin:14px 0 8px">✨ Guirlandes lumineuses</h3>
+      <div class="fx-row">
+        <label class="switch"><input type="checkbox" data-path="fx.xmasLights"><i></i>Guirlandes</label>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <label class="f">Densité (rangées / festons) : <b id="xlCountVal"></b>
+          <input type="range" min="1" max="10" step="1" data-path="fx.xmasLightsCount" data-type="number">
+        </label>
+        <label class="f">Taille des ampoules : <b id="xlSizeVal"></b>
+          <input type="range" min="0.5" max="2.5" step="0.1" data-path="fx.xmasLightsSize" data-type="number">
+        </label>
+        <label class="f">Vitesse de clignotement : <b id="xlSpeedVal"></b>
+          <input type="range" min="0.2" max="4" step="0.1" data-path="fx.xmasLightsSpeed" data-type="number">
+        </label>
+        <label class="f">Intensité du halo : <b id="xlGlowVal"></b>
+          <input type="range" min="0" max="1" step="0.05" data-path="fx.xmasLightsGlow" data-type="number">
+        </label>
+        <label class="f">Motif
+          <select data-path="fx.xmasLightsPattern">
+            <option value="mix">Mélange</option>
+            <option value="chase">Chenillard</option>
+            <option value="random">Aléatoire</option>
+            <option value="twinkle">Scintillement</option>
+            <option value="alternate">Alternance pair / impair</option>
+            <option value="wave">Vague</option>
+            <option value="fixed">Fixe</option>
+          </select>
+        </label>
+        <label class="f">Palette
+          <select data-path="fx.xmasLightsPalette">
+            <option value="classic">Multicolore classique</option>
+            <option value="gold">Or</option>
+            <option value="mode">Couleur du mode</option>
+          </select>
+        </label>
+      </div>
+
+      <h3 style="margin:18px 0 8px">❄️ Neige</h3>
+      <div class="fx-row">
+        <label class="switch"><input type="checkbox" data-path="fx.xmasSnow"><i></i>Flocons</label>
+        <label class="switch"><input type="checkbox" data-path="fx.xmasSnowPile"><i></i>Accumulation en bas</label>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <label class="f">Quantité : <b id="xsCountVal"></b>
+          <input type="range" min="10" max="600" step="10" data-path="fx.xmasSnowCount" data-type="number">
+        </label>
+        <label class="f">Vitesse : <b id="xsSpeedVal"></b>
+          <input type="range" min="0.3" max="3" step="0.1" data-path="fx.xmasSnowSpeed" data-type="number">
+        </label>
+        <label class="f">Taille : <b id="xsSizeVal"></b>
+          <input type="range" min="0.5" max="3" step="0.1" data-path="fx.xmasSnowSize" data-type="number">
+        </label>
+        <label class="f">Vent (dérive) : <b id="xsWindVal"></b>
+          <input type="range" min="-2" max="2" step="0.1" data-path="fx.xmasSnowWind" data-type="number">
+        </label>
+      </div>
+
+      <h3 style="margin:18px 0 8px">🎁 Cadeaux qui tombent</h3>
+      <div class="fx-row">
+        <label class="switch"><input type="checkbox" data-path="fx.xmasGifts"><i></i>Cadeaux</label>
+        <label class="switch"><input type="checkbox" data-path="fx.xmasGiftsSpin"><i></i>Rotation</label>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <label class="f">Fréquence (pour 10 s) : <b id="xgRateVal"></b>
+          <input type="range" min="1" max="30" step="1" data-path="fx.xmasGiftsRate" data-type="number">
+        </label>
+        <label class="f">Vitesse : <b id="xgSpeedVal"></b>
+          <input type="range" min="0.3" max="3" step="0.1" data-path="fx.xmasGiftsSpeed" data-type="number">
+        </label>
+        <label class="f">Taille : <b id="xgSizeVal"></b>
+          <input type="range" min="30" max="300" step="10" data-path="fx.xmasGiftsSize" data-type="number">
+        </label>
+      </div>
+
+      <h3 style="margin:18px 0 8px">🎅 Passages (Père Noël, étoile filante, bonhomme de neige)</h3>
+      <div class="fx-row">
+        <label class="switch"><input type="checkbox" data-path="fx.xmasSanta"><i></i>🎅 Père Noël + traîneau</label>
+        <label class="switch"><input type="checkbox" data-path="fx.xmasStar"><i></i>🌟 Étoile filante</label>
+        <label class="switch"><input type="checkbox" data-path="fx.xmasSnowman"><i></i>⛄ Bonhomme de neige</label>
+        <label class="switch"><input type="checkbox" data-path="fx.xmasSantaTrail"><i></i>Traînée d'étincelles</label>
+        <label class="switch"><input type="checkbox" data-path="fx.xmasSantaHo"><i></i>Bulle « Ho ho ho ! »</label>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <label class="f">Intervalle min : <b id="xpMinVal"></b>
+          <input type="range" min="5" max="600" step="5" data-path="fx.xmasSantaMinSec" data-type="number">
+        </label>
+        <label class="f">Intervalle max : <b id="xpMaxVal"></b>
+          <input type="range" min="5" max="900" step="5" data-path="fx.xmasSantaMaxSec" data-type="number">
+        </label>
+        <label class="f">Taille : <b id="xpSizeVal"></b>
+          <input type="range" min="0.4" max="2.5" step="0.1" data-path="fx.xmasSantaSize" data-type="number">
+        </label>
+        <label class="f">Vitesse : <b id="xpSpeedVal"></b>
+          <input type="range" min="0.4" max="3" step="0.1" data-path="fx.xmasSantaSpeed" data-type="number">
+        </label>
+        <label class="f">Hauteur de passage : <b id="xpHeightVal"></b>
+          <input type="range" min="5" max="85" step="5" data-path="fx.xmasSantaHeight" data-type="number">
+        </label>
+        <label class="f">Sens
+          <select data-path="fx.xmasSantaDir">
+            <option value="random">Aléatoire</option>
+            <option value="ltr">Gauche → droite</option>
+            <option value="rtl">Droite → gauche</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Test sans serveur : <code>/overlay?preview=1&amp;fx=xmas</code> ou <code>fx=santa</code>. Source OBS : <code>/overlay?only=fx</code> ou <code>?only=xmas</code>.</p>
+    </section>
   </div>
 
   <div class="col">
@@ -698,6 +816,23 @@
     $('#avatarPreview').classList.toggle('free', state.fx.sleepFace === 'image');
     $('#mxOpVal').textContent = Math.round(state.fx.matrixOpacity * 100) + ' %';
     $('#mxSpVal').textContent = Number(state.fx.matrixSpeed).toFixed(1) + '×';
+    const fxv = state.fx;
+    $('#xlCountVal').textContent = fxv.xmasLightsCount;
+    $('#xlSizeVal').textContent = Number(fxv.xmasLightsSize).toFixed(1) + '×';
+    $('#xlSpeedVal').textContent = Number(fxv.xmasLightsSpeed).toFixed(1) + '×';
+    $('#xlGlowVal').textContent = Math.round(fxv.xmasLightsGlow * 100) + ' %';
+    $('#xsCountVal').textContent = fxv.xmasSnowCount;
+    $('#xsSpeedVal').textContent = Number(fxv.xmasSnowSpeed).toFixed(1) + '×';
+    $('#xsSizeVal').textContent = Number(fxv.xmasSnowSize).toFixed(1) + '×';
+    $('#xsWindVal').textContent = Number(fxv.xmasSnowWind).toFixed(1);
+    $('#xgRateVal').textContent = fxv.xmasGiftsRate;
+    $('#xgSpeedVal').textContent = Number(fxv.xmasGiftsSpeed).toFixed(1) + '×';
+    $('#xgSizeVal').textContent = fxv.xmasGiftsSize + ' px';
+    $('#xpMinVal').textContent = fxv.xmasSantaMinSec + ' s';
+    $('#xpMaxVal').textContent = fxv.xmasSantaMaxSec + ' s';
+    $('#xpSizeVal').textContent = Number(fxv.xmasSantaSize).toFixed(1) + '×';
+    $('#xpSpeedVal').textContent = Number(fxv.xmasSantaSpeed).toFixed(1) + '×';
+    $('#xpHeightVal').textContent = fxv.xmasSantaHeight + ' %';
     $('#pwVal').textContent = state.style.panelWidth ? state.style.panelWidth + ' px' : 'Auto';
     $('#phVal').textContent = state.style.panelHeight ? state.style.panelHeight + ' px' : 'Auto';
     $$('[data-auto]').forEach((b) => b.classList.toggle('primary', !get(b.dataset.auto)));
@@ -1063,6 +1198,7 @@
     else if (e.key === 'd' || e.key === 'D') send({ type: 'fx', effect: 'dog' });
     else if (e.key === 's' || e.key === 'S') send({ type: 'fx', effect: 'sleep' });
     else if (e.key === 'm' || e.key === 'M') send({ type: 'fx', effect: 'matrix' });
+    else if (e.key === 'n' || e.key === 'N') send({ type: 'fx', effect: 'xmas' });
     else if (e.key === 'f' || e.key === 'F') send({ type: 'fx', effect: 'fireworks' });
     else if (['1', '2', '3', '4'].includes(e.key)) send({ type: 'mode', mode: MODE_KEYS[e.key - 1] });
   });

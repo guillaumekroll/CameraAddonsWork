@@ -65,7 +65,11 @@ Barre tout en haut du dashboard : règle l'overlay, donne un nom, « Enregistrer
 
 ## Raccourcis du dashboard
 
-`Espace` démarrer/pause · `R` reset timer · `1` `2` `3` `4` modes FOCUS / HELP / AFK / OPEN TO DISCUSS · `C` chaton · `D` chien · `S` dodo · `M` rafale Matrix · `F` feu d'artifice · `Ctrl+Entrée` afficher le message.
+### Mode Noël 🎄
+Interrupteur maître `fx.xmas` + sous-éléments activables séparément (dashboard, section « 🎄 Noël ») : guirlandes lumineuses (pourtour + festons, 1 à 10 rangées, motifs mélange / chenillard / aléatoire / scintillement / pair-impair / vague, palette, halo), neige (quantité, vitesse, taille, vent, accumulation), cadeaux qui tombent, passages du Père Noël + traîneau + rennes (intervalle min–max, taille, vitesse, hauteur, sens, étincelles, « Ho ho ho ! »), bonhomme de neige et étoile filante. Rafale « Noël ! » de 15 s (`/api/fx/xmas`, touche `N`), passage à la demande (`/api/fx/santa`). Code : `public/christmas.js` (canvas), visible avec `?only=fx` ou `?only=xmas`.
+Test sans serveur : `/overlay?preview=1&fx=xmas` (tout à fond) ou `&fx=santa` (passage en boucle).
+
+`Espace` démarrer/pause · `R` reset timer · `1` `2` `3` `4` modes FOCUS / HELP / AFK / OPEN TO DISCUSS · `C` chaton · `D` chien · `S` dodo · `M` rafale Matrix · `N` rafale Noël · `F` feu d'artifice · `Ctrl+Entrée` afficher le message.
 
 ## API HTTP (Stream Deck, scripts)
 
@@ -76,7 +80,7 @@ Barre tout en haut du dashboard : règle l'overlay, donne un nom, « Enregistrer
 | `/api/timer/set?min=25` | nouvelle durée |
 | `/api/timer/add?min=5` (ou `sec=-30`) | ajoute / retire du temps |
 | `/api/message?text=Hello` | message (vide = efface) |
-| `/api/fx/cat` · `dog` · `matrix` · `fireworks` | effet ponctuel |
+| `/api/fx/cat` · `dog` · `matrix` · `fireworks` · `santa` · `xmas` | effet ponctuel |
 | `/api/fx/birthday?name=Alice` | anniversaire |
 | `/api/fx/alarm` | joue le son de fin de timer (test) |
 | `/api/fx/sleep` · `wake` | lance le dodo / réveille le personnage |
